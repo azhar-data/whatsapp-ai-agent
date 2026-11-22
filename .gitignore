@@ -1,0 +1,21 @@
+# Environment variables & secrets
+.env
+*.local
+credentials.json
+
+# Docker data volumes (if mapped locally)
+n8n_data/
+evolution_instances/
+evolution_postgres_data/
+evolution_redis_data/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+scratch/
+tmp/
