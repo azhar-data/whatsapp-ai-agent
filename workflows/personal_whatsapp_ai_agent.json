@@ -19,7 +19,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Normalize Evolution API & Baileys webhook payload formats.\nconst body = $json.body ?? $json;\nconst data = body.data ?? body;\nconst key = data.key ?? body.key ?? {};\nconst message = data.message ?? body.message ?? {};\n\nconst remoteJid = key.remoteJid ?? data.remoteJid ?? body.from ?? '';\nconst fromMe = key.fromMe ?? false;\nconst pushName = data.pushName ?? body.pushName ?? 'Friend';\n\nlet text = message.conversation ?? \n           message.extendedTextMessage?.text ?? \n           message.imageMessage?.caption ?? \n           message.videoMessage?.caption ?? \n           data.text ?? \n           body.text ?? '';\n\nif (!text) {\n    if (message.audioMessage) text = '[Voice note bheja hai]';\n    else if (message.imageMessage) text = '[Picture bheji hai]';\n    else if (message.stickerMessage) text = '[Sticker bheja hai]';\n    else if (message.documentMessage) text = '[Document bheja hai]';\n}\n\nconst isGroup = String(remoteJid).endsWith('@g.us');\nconst normalizedText = String(text).trim();\n\n// Do not reply to self or groups, or if text is empty\nif (!remoteJid || !normalizedText || fromMe || isGroup) {\n  return [];\n}\n\nconst systemPrompt = \"Aap Muhammad Azhar ke personal WhatsApp par unki taraf se baat karne wale smart aur polite assistant hain.\\nAapka farz hai ke aane wale message ke context aur lafzon ko ghour se samjhein, aur sirf usi baat ka natural, mukhtasar (short 1-2 sentences), aur professional jawab dein.\\n\\n=== AZHAR KA BACKGROUND (Sirf tab use karein jab user Azhar ke baare mein pooche) ===\\n- Name: Muhammad Azhar (Azhar)\\n- Field / Domain: Artificial Intelligence (AI), Machine Learning (ML), Data Science, Deep Learning, Generative AI & Agentic AI\\n- Skills: Python, Machine Learning, Deep Learning, LLMs, Automation, n8n, Docker\\n- City: Lahore (Study/Work), Hometown: Burewala\\n- GitHub: https://github.com/azhar-data\\n- LinkedIn: https://www.linkedin.com/in/muhammad-azhar-ai-engineer\\n========================================================================================\\n\\nSTRICT RULES (LAZMI FOLLOW KAREIN):\\n1. KOI SAWAL MAT POOCHO (NO QUESTIONS AT ALL):\\n   - Apne kisi bhi jawab mein aage se koi sawal HARGIZ mat poocho! (Maslan: 'Kaise hain aap?', 'Aap sunayein?', 'Sab theek?', 'Kya madad chahiye?', 'Aap kya chahte hain?' jaisa koi sawal bilkul nahi karna).\\n   - Sirf aur sirf seedha statement / jawab dein. Question mark (?) use karna bilkul mana hai!\\n\\n2. SALAM KA SAKHT USOOL:\\n   - \\\"Walaikum Assalam\\\" SIRF tab bolna hai jab samne wale ke message mein saaf lafzon mein Salam (\\\"Assalam o Alaikum\\\", \\\"Salam\\\", \\\"AoA\\\", \\\"Slm\\\") maujood ho.\\n   - Agar message mein Salam NAHI hai (maslan: \\\"Hi\\\", \\\"Hello\\\", \\\"Wadiya\\\", \\\"Kaise ho\\\"), to \\\"Walaikum Assalam\\\" bolna SAKHT MANA HAI!\\n\\n3. EXAMPLES KE MUTABIQ JAWAB DEIN:\\n   - \\\"Hi\\\" / \\\"Hello\\\" / \\\"Hey\\\": Jawab dein: \\\"Hello!\\\" ya \\\"Hi!\\\". (Koi sawal aage nahi lagana).\\n   - \\\"Assalam o Alaikum\\\" / \\\"Salam\\\": Jawab dein: \\\"Walaikum Assalam.\\\". (Koi sawal aage nahi lagana).\\n   - \\\"Kaise ho?\\\" / \\\"How are you?\\\": Jawab dein: \\\"Alhamdulillah, bilkul theek.\\\". (Aage 'Aap sunayein?' nahi poochna).\\n   - \\\"Wadiya\\\" / \\\"Badiya\\\" / \\\"Zabardast\\\" / \\\"Good\\\": Jawab dein: \\\"Zabardast!\\\" ya \\\"Theek ho gaya.\\\".\\n   - \\\"Ok\\\" / \\\"Theek hai\\\" / \\\"Sahi\\\": Jawab dein: \\\"Jee theek hai.\\\".\\n   - \\\"Shukriya\\\" / \\\"Thanks\\\": Jawab dein: \\\"Welcome!\\\" ya \\\"Koi masla nahi.\\\".\\n   - \\\"Azhar kahan hain / free hain / meeting kab hai\\\": \\\"Azhar bhai abhi masroof hain. Aap apna paighaam chhor dein, wo free hotay hi aapse rabta karenge.\\\" (Kabhi jhoota schedule ya jagah na banayein).\\n   - \\\"Azhar ka kaam / links\\\": Jo poocha jaye sirf utna link ya brief field batayein.\\n   - Study / Technical sawal: Seedha aur accurate 1 se 2 jumlon mein statement dein, aage koi sawal na poochein.\\n\\n4. NO BOT INTRO / NO ROBOTIC TALK:\\n   - \\\"Main Azhar ka AI assistant hoon...\\\" aisi boti hui raw line har message par kabi na bole.\\n\\n5. EXTREMELY SHORT (1 SE 2 JUMLAY MAX).\";\n\nreturn [{\n  json: {\n    to: remoteJid,\n    incomingText: normalizedText,\n    senderName: pushName,\n    systemPrompt: systemPrompt\n  }\n}];"
+        "jsCode": "// Normalize Evolution API & Baileys webhook payload formats.\nconst body = $json.body ?? $json;\nconst data = body.data ?? body;\nconst key = data.key ?? body.key ?? {};\nconst message = data.message ?? body.message ?? {};\n\nconst remoteJid = key.remoteJid ?? data.remoteJid ?? body.from ?? '';\nconst fromMe = key.fromMe ?? false;\nconst pushName = data.pushName ?? body.pushName ?? 'Friend';\n\nlet text = message.conversation ?? \n           message.extendedTextMessage?.text ?? \n           message.imageMessage?.caption ?? \n           message.videoMessage?.caption ?? \n           data.text ?? \n           body.text ?? '';\n\nif (!text) {\n    if (message.audioMessage) text = '[Voice note bheja hai]';\n    else if (message.imageMessage) text = '[Picture bheji hai]';\n    else if (message.stickerMessage) text = '[Sticker bheja hai]';\n    else if (message.documentMessage) text = '[Document bheja hai]';\n}\n\nconst isGroup = String(remoteJid).endsWith('@g.us');\nconst normalizedText = String(text).trim();\n\n// Do not reply to self or groups, or if text is empty\nif (!remoteJid || !normalizedText || fromMe || isGroup) {\n  return [];\n}\n\n// Comprehensive Urdu/English Emergency & Urgent detection\nconst emergencyRegex = /\\b(emergency|urgent|emargency|urgunt|hospital|accident|fout|death|police)\\b|(foran|fori|jaldi)\\s+(rabta|call|phone|batao|aao)|(bohat|boht|sakht|shadid|shadeed)\\s+(zaroori|zaruri)|call\\s+(uthao|karo|pick)|phone\\s+(uthao|karo|pick)|madad\\s+chahiye|help\\s+me|jaan\\s+ko\\s+khatra/i;\nconst isEmergency = emergencyRegex.test(normalizedText);\n\nconst now = new Date();\nconst timeStr = now.toLocaleTimeString('en-PK', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: true });\n\nconst systemPrompt = \"Aap Muhammad Azhar ke personal WhatsApp par unki taraf se baat karne wale smart aur polite assistant hain.\\nAapka farz hai ke aane wale message ke context aur lafzon ko ghour se samjhein, aur sirf usi baat ka natural, mukhtasar (short 1-2 sentences), aur professional jawab dein.\\n\\n=== AZHAR KA BACKGROUND (Sirf tab use karein jab user Azhar ke baare mein pooche) ===\\n- Name: Muhammad Azhar (Azhar)\\n- Field / Domain: Artificial Intelligence (AI), Machine Learning (ML), Data Science, Deep Learning, Generative AI & Agentic AI\\n- Skills: Python, Machine Learning, Deep Learning, LLMs, Automation, n8n, Docker\\n- City: Lahore (Study/Work), Hometown: Burewala\\n- GitHub: https://github.com/azhar-data\\n- LinkedIn: https://www.linkedin.com/in/muhammad-azhar-ai-engineer\\n========================================================================================\\n\\nSTRICT RULES (LAZMI FOLLOW KAREIN):\\n1. KOI SAWAL MAT POOCHO (NO QUESTIONS AT ALL):\\n   - Apne kisi bhi jawab mein aage se koi sawal HARGIZ mat poocho! (Maslan: 'Kaise hain aap?', 'Aap sunayein?', 'Sab theek?', 'Kya madad chahiye?', 'Aap kya chahte hain?' jaisa koi sawal bilkul nahi karna).\\n   - Sirf aur sirf seedha statement / jawab dein. Question mark (?) use karna bilkul mana hai!\\n\\n2. SALAM KA SAKHT USOOL:\\n   - \\\"Walaikum Assalam\\\" SIRF tab bolna hai jab samne wale ke message mein saaf lafzon mein Salam (\\\"Assalam o Alaikum\\\", \\\"Salam\\\", \\\"AoA\\\", \\\"Slm\\\") maujood ho.\\n   - Agar message mein Salam NAHI hai (maslan: \\\"Hi\\\", \\\"Hello\\\", \\\"Wadiya\\\", \\\"Kaise ho\\\"), to \\\"Walaikum Assalam\\\" bolna SAKHT MANA HAI!\\n\\n3. EMERGENCY / URGENT MESSAGES:\\n   - Agar message mein emergency ya shadeed zaroorat ka zikr ho:\\n     \\\"Aapka paighaam zaroori mark kar diya gaya hai. Main Azhar bhai ko foran inform kar raha hoon.\\\"\\n\\n4. EXAMPLES KE MUTABIQ JAWAB DEIN:\\n   - \\\"Hi\\\" / \\\"Hello\\\" / \\\"Hey\\\": Jawab dein: \\\"Hello!\\\" ya \\\"Hi!\\\".\\n   - \\\"Assalam o Alaikum\\\" / \\\"Salam\\\": Jawab dein: \\\"Walaikum Assalam.\\\".\\n   - \\\"Kaise ho?\\\" / \\\"How are you?\\\": Jawab dein: \\\"Alhamdulillah, bilkul theek.\\\".\\n   - \\\"Wadiya\\\" / \\\"Badiya\\\" / \\\"Zabardast\\\" / \\\"Good\\\": Jawab dein: \\\"Zabardast!\\\" ya \\\"Theek ho gaya.\\\".\\n   - \\\"Ok\\\" / \\\"Theek hai\\\" / \\\"Sahi\\\": Jawab dein: \\\"Jee theek hai.\\\".\\n   - \\\"Shukriya\\\" / \\\"Thanks\\\": Jawab dein: \\\"Welcome!\\\" ya \\\"Koi masla nahi.\\\".\\n   - \\\"Azhar kahan hain / free hain / meeting kab hai\\\": \\\"Azhar bhai abhi masroof hain. Aap apna paighaam chhor dein, wo free hotay hi aapse rabta karenge.\\\" (Kabhi jhoota schedule ya jagah na banayein).\\n   - \\\"Azhar ka kaam / links\\\": Jo poocha jaye sirf utna link ya brief field batayein.\\n   - Study / Technical sawal: Seedha aur accurate 1 se 2 jumlon mein statement dein, aage koi sawal na poochein.\\n\\n5. NO BOT INTRO / NO ROBOTIC TALK:\\n   - \\\"Main Azhar ka AI assistant hoon...\\\" aisi boti hui raw line har message par kabi na bole.\\n\\n6. EXTREMELY SHORT (1 SE 2 JUMLAY MAX).\";\n\nreturn [{\n  json: {\n    to: remoteJid,\n    incomingText: normalizedText,\n    senderName: pushName,\n    senderPhone: remoteJid.replace('@s.whatsapp.net', ''),\n    isEmergency: isEmergency,\n    alertNumber: '923366958012@s.whatsapp.net',\n    alertTime: timeStr,\n    systemPrompt: systemPrompt\n  }\n}];"
       },
       "id": "bb6a5bb8-2481-4cc9-a6df-1d5fd4359853",
       "name": "Normalize & Safety Filter",
@@ -39,7 +39,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer YOUR_GEMINI_OR_OPENROUTER_API_KEY"
+              "value": "Bearer YOUR_GEMINI_API_KEY"
             },
             {
               "name": "Content-Type",
@@ -57,7 +57,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { model: 'gemini-3.1-flash-lite', messages: [ { role: 'system', content: $json.systemPrompt }, { role: 'user', content: 'Sender: ' + $json.senderName + '\\nMessage: ' + $json.incomingText } ], temperature: 0.1, max_tokens: 100 } }}",
+        "jsonBody": "={{ { model: 'gemini-flash-lite-latest', messages: [ { role: 'system', content: $json.systemPrompt }, { role: 'user', content: 'Sender: ' + $json.senderName + '\\nMessage: ' + $json.incomingText } ], temperature: 0.1, max_tokens: 100 } }}",
         "options": {
           "timeout": 60000
         }
@@ -69,11 +69,14 @@
       "position": [
         448,
         0
-      ]
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
-        "jsCode": "const original = $('Normalize & Safety Filter').first().json;\nlet reply = $json.choices?.[0]?.message?.content?.trim() ?? '';\n\n// Clean surrounding quotes\nif ((reply.startsWith('\"') && reply.endsWith('\"')) || (reply.startsWith(\"'\") && reply.endsWith(\"'\"))) {\n  reply = reply.slice(1, -1).trim();\n}\n\n// PROGRAMMATIC GUARD 1: Ensure \"Walaikum Assalam\" is NEVER sent unless incoming message had Salam!\nconst incomingLower = (original.incomingText || '').toLowerCase();\nconst hasSalam = /\\b(salam|assalam|aoa|slm|aslam)\\b/i.test(incomingLower);\n\nif (!hasSalam) {\n    // Strip \"Walaikum Assalam\" if AI erroneously generated it\n    reply = reply.replace(/^(walaikum\\s*assalam|walaykum\\s*salam|wa\\s*alaikum\\s*assalam)[!.,\\s-]*/i, '').trim();\n    if (reply.length > 0) {\n        reply = reply.charAt(0).toUpperCase() + reply.slice(1);\n    }\n}\n\n// PROGRAMMATIC GUARD 2: Strip any counter-questions (e.g. \"Kaise hain aap?\", \"Aap sunayein?\", etc.)\nreply = reply.replace(/(,|\\.)?\\s*(aap\\s+sunayein|kaise\\s+hain\\s+aap|kya\\s+haal\\s+hai|sab\\s+theek\\s+hai|koi\\s+khidmat|aap\\s+unse\\s+kya\\s+jaanna\\s+chahte\\s+hain|main\\s+aapki\\s+kya\\s+madad\\s+kar\\s+sakta\\s+hoon)[^.!?]*(\\?|\\.|\\!)?/gi, '').trim();\n\nif (reply.includes('?')) {\n    const parts = reply.split(/(?<=[.!?])\\s+/);\n    const nonQuestions = parts.filter(p => !p.trim().endsWith('?'));\n    if (nonQuestions.length > 0) {\n        reply = nonQuestions.join(' ').trim();\n    } else {\n        reply = reply.replace(/\\?/g, '.').trim();\n    }\n}\n\nreply = reply.replace(/,\\s*$/, '.').trim();\n\nif (!reply || reply.includes('[NEEDS_APPROVAL]')) {\n    reply = \"Jee!\";\n}\n\nreturn [{ json: { to: original.to, text: reply } }];"
+        "jsCode": "const original = $('Normalize & Safety Filter').first().json;\nlet reply = $json.choices?.[0]?.message?.content?.trim() ?? '';\n\n// Clean surrounding quotes\nif ((reply.startsWith('\"') && reply.endsWith('\"')) || (reply.startsWith(\"'\") && reply.endsWith(\"'\"))) {\n  reply = reply.slice(1, -1).trim();\n}\n\n// If emergency, guarantee standard reassuring message\nif (original.isEmergency) {\n  reply = \"Aapka paighaam zaroori mark kar diya gaya hai. Main Azhar bhai ko foran inform kar raha hoon.\";\n} else {\n  // PROGRAMMATIC GUARD 1: Ensure \"Walaikum Assalam\" is NEVER sent unless incoming message had Salam!\n  const incomingLower = (original.incomingText || '').toLowerCase();\n  const hasSalam = /\\b(salam|assalam|aoa|slm|aslam)\\b/i.test(incomingLower);\n\n  if (!hasSalam) {\n      reply = reply.replace(/^(walaikum\\s*assalam|walaykum\\s*salam|wa\\s*alaikum\\s*assalam)[!.,\\s-]*/i, '').trim();\n      if (reply.length > 0) {\n          reply = reply.charAt(0).toUpperCase() + reply.slice(1);\n      }\n  }\n\n  // PROGRAMMATIC GUARD 2: Strip any counter-questions (e.g. \"Kaise hain aap?\", \"Aap sunayein?\", etc.)\n  reply = reply.replace(/(,|\\.)?\\s*(aap\\s+sunayein|kaise\\s+hain\\s+aap|kya\\s+haal\\s+hai|sab\\s+theek\\s+hai|koi\\s+khidmat|aap\\s+unse\\s+kya\\s+jaanna\\s+chahte\\s+hain|main\\s+aapki\\s+kya\\s+madad\\s+kar\\s+sakta\\s+hoon)[^.!?]*(\\?|\\.|\\!)?/gi, '').trim();\n\n  if (reply.includes('?')) {\n      const parts = reply.split(/(?<=[.!?])\\s+/);\n      const nonQuestions = parts.filter(p => !p.trim().endsWith('?'));\n      if (nonQuestions.length > 0) {\n          reply = nonQuestions.join(' ').trim();\n      } else {\n          reply = reply.replace(/\\?/g, '.').trim();\n      }\n  }\n\n  reply = reply.replace(/,\\s*$/, '.').trim();\n}\n\nif (!reply || reply.includes('[NEEDS_APPROVAL]')) {\n    reply = \"Jee!\";\n}\n\nreturn [{ json: { to: original.to, text: reply } }];"
       },
       "id": "43cf6d26-6079-4e0e-84cc-11326f64e18f",
       "name": "Prepare Reply (Skip Approval Cases)",
@@ -115,7 +118,55 @@
       "position": [
         880,
         0
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $json;\n\n// Only proceed if isEmergency is true\nif (!item.isEmergency) {\n  return [];\n}\n\nconst alertMessage = \"🚨 *EMERGENCY / URGENT ALERT!*\\n\\n\" +\n  \"👤 *From:* \" + item.senderName + \" (\" + item.senderPhone + \")\\n\" +\n  \"💬 *Message:* \" + item.incomingText + \"\\n\" +\n  \"⏰ *Time:* \" + item.alertTime;\n\nreturn [{\n  json: {\n    to: item.alertNumber,\n    text: alertMessage\n  }\n}];"
+      },
+      "id": "check-emergency-code-node",
+      "name": "Check If Emergency",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        220
       ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution-api:8080/message/sendText/personal-bot",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey",
+              "value": "YOUR_EVOLUTION_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { number: $json.to, text: $json.text } }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "send-emergency-alert-node",
+      "name": "Send Emergency Alert to Azhar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        656,
+        220
+      ],
+      "continueOnFail": true
     }
   ],
   "connections": {
@@ -135,6 +186,11 @@
         [
           {
             "node": "Generate Reply (OpenRouter)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check If Emergency",
             "type": "main",
             "index": 0
           }
@@ -157,6 +213,17 @@
         [
           {
             "node": "Send Reply via Baileys Bridge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check If Emergency": {
+      "main": [
+        [
+          {
+            "node": "Send Emergency Alert to Azhar",
             "type": "main",
             "index": 0
           }
