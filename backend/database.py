@@ -1,6 +1,7 @@
 """Small SQLite persistence layer; no external database server required."""
 import json
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from .config import DATABASE_PATH
@@ -10,13 +11,21 @@ def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
+@contextmanager
 def connect():
     Path(DATABASE_PATH).parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(DATABASE_PATH, timeout=20)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("PRAGMA foreign_keys=ON")
-    return db
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
 
 
 def init_db():
