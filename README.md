@@ -1,167 +1,460 @@
+<div align="center">
+
 # 🤖 Azhar AI WhatsApp Assistant
 
-**Advanced personal WhatsApp automation platform** built with Evolution API v2, n8n, a Python FastAPI backend, Gemini, SQLite conversation memory, lightweight RAG, and a Streamlit operations dashboard.
+### Intelligent WhatsApp Automation · Personal AI Agent · Python Backend
 
-> This project automates replies. Keep a human in control: use handoff for sensitive conversations, test with a non-critical WhatsApp account first, and never expose the dashboard or API publicly without HTTPS and access controls.
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/n8n-Automation-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n"/>
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/Gemini-AI%20Engine-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini"/>
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
+</p>
 
-## Features
+**A modular AI-powered WhatsApp assistant** that combines n8n workflow automation, a Python FastAPI backend, Gemini-powered responses, per-contact conversation memory, document-based retrieval, sentiment signals, and a Streamlit monitoring dashboard.
 
-- **Preserved n8n workflow:** Existing webhook, message normalization, safety filters, reply cleanup, and Evolution API send node remain in place. The AI generation node now calls the Python backend.
-- **Conversation memory:** Recent per-contact messages are persisted in SQLite.
-- **RAG knowledge base:** Upload PDF, DOCX, TXT, Markdown, and CSV files; text is chunked and retrieved with TF-IDF similarity.
-- **Sentiment and urgency signals:** Lightweight English/Roman Urdu keyword heuristics flag positive, negative, neutral, and urgent messages.
-- **Human handoff:** Pause automated responses per contact from the dashboard; resume AI when ready.
-- **Streamlit dashboard:** Message metrics, activity chart, sentiment distribution, contact controls, document ingestion, and backend logs.
-- **Containerized stack:** Evolution API, PostgreSQL, Redis, n8n, FastAPI, and Streamlit run with Docker Compose.
+[✨ Features](#-key-features) · [🏗️ Architecture](#️-system-architecture) · [🚀 Quick Start](#-quick-start) · [📊 Dashboard](#-dashboard-preview) · [🔌 API](#-api-reference)
 
-## Architecture
+<br/>
+
+<img src="assets/dashboard-preview.svg" alt="Illustrative preview of the Azhar AI WhatsApp Assistant Streamlit dashboard" width="100%"/>
+
+<sub>Dashboard preview is an illustrative UI mockup. Actual metrics and charts are populated from your running backend.</sub>
+
+</div>
+
+---
+
+## 🌟 Overview
+
+Azhar AI WhatsApp Assistant is a personal automation project designed to help process incoming WhatsApp messages and generate context-aware replies.
+
+The platform separates responsibilities into independent components:
+
+- **Evolution API** connects the WhatsApp account.
+- **n8n** orchestrates incoming messages and outgoing replies.
+- **FastAPI** manages AI requests, conversation memory, sentiment signals, knowledge retrieval, and application APIs.
+- **Gemini** generates natural-language responses.
+- **SQLite** stores per-contact conversation history and application events.
+- **Streamlit** provides an operator dashboard for monitoring, document uploads, and human handoff.
+
+> ⚠️ **Responsible automation:** This is a personal assistant project, not an unattended customer-support system. Test with a secondary WhatsApp account first. Review sensitive conversations manually, and never expose the dashboard or backend publicly without appropriate authentication, HTTPS, and network restrictions.
+
+## ✨ Key Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 🧠 AI Conversation Engine
+- Gemini-compatible chat completion API
+- Concise, context-aware replies
+- Roman Urdu and English response support
+- Recent per-contact conversation context
+- Existing workflow instructions passed to the AI
+
+</td>
+<td width="50%">
+
+### 💾 Conversation Memory
+- SQLite-based persistence
+- Separate history for each contact
+- Recent message context for responses
+- Contact activity and message statistics
+- Local persistent Docker volume
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 📚 Knowledge Base & RAG
+- Upload PDF, DOCX, TXT, Markdown, and CSV
+- Automatic text extraction and chunking
+- TF-IDF-based relevant passage retrieval
+- Existing profile Markdown indexed at startup
+- Document ingestion through dashboard/API
+
+</td>
+<td width="50%">
+
+### 💬 Human-in-the-Loop
+- Pause AI replies for individual contacts
+- Resume automated replies when appropriate
+- Handoff state visible in dashboard
+- Manual operator response for sensitive cases
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 📊 Analytics & Monitoring
+- Incoming and outgoing message totals
+- Contact count and handoff count
+- Daily message activity chart
+- Incoming sentiment distribution
+- Recent backend event and error logs
+
+</td>
+<td width="50%">
+
+### 🛡️ Safety & Operations
+- Environment-based API credentials
+- Optional shared backend API key
+- Message length validation
+- Greeting and reply cleanup safeguards
+- Docker Compose deployment
+- Basic sentiment and urgency indicators
+
+</td>
+</tr>
+</table>
+
+## 📊 Dashboard Preview
+
+The Streamlit dashboard provides an operator-focused view of the assistant.
+
+![Azhar AI WhatsApp Assistant dashboard preview](assets/dashboard-preview.svg)
+
+**Dashboard sections:**
+
+| Section | What it shows |
+|---|---|
+| Overview cards | Total messages, incoming messages, AI replies, contacts, handoffs |
+| Message activity | Daily message volume |
+| Sentiment | Positive, neutral, and negative incoming-message classifications |
+| Contact controls | Per-contact AI pause/resume |
+| Knowledge base | Upload and index supported documents |
+| Recent events | Backend logs and processing events |
+
+> The image above is a designed preview, not a screenshot of a live deployment. The actual dashboard uses real data returned by the backend.
+
+## 🏗️ System Architecture
 
 ```mermaid
-flowchart LR
-  A[WhatsApp] --> B[Evolution API]
-  B --> C[n8n workflow]
-  C --> D[FastAPI backend]
-  D --> E[Conversation memory SQLite]
-  D --> F[Sentiment analysis]
-  D --> G[RAG retrieval]
-  D --> H[Gemini API]
-  H --> D
-  D --> C
-  C --> B
-  I[Streamlit dashboard] --> D
+flowchart TD
+    WA["📱 WhatsApp User"]
+    EVO["🔗 Evolution API"]
+    N8N["⚙️ n8n Workflow"]
+    API["🐍 FastAPI Backend"]
+    AI["✨ Gemini AI"]
+    MEM[("💾 SQLite Memory")]
+    RAG["📚 RAG / TF-IDF Retrieval"]
+    SENT["💡 Sentiment & Urgency"]
+    DASH["📊 Streamlit Dashboard"]
+    OPS["👤 Human Operator"]
+
+    WA <--> EVO
+    EVO <--> N8N
+    N8N <--> API
+    API <--> AI
+    API <--> MEM
+    API --> RAG
+    API --> SENT
+    DASH <--> API
+    DASH --> OPS
 ```
 
-## Repository layout
+### Message lifecycle
+
+1. A contact sends a WhatsApp message.
+2. Evolution API forwards the event to the configured n8n webhook.
+3. n8n normalizes the event and applies its existing safety filters.
+4. n8n sends the message, contact metadata, and workflow instructions to FastAPI.
+5. FastAPI checks human-handoff status and message limits.
+6. Conversation history, sentiment signals, and relevant knowledge snippets are prepared.
+7. The backend requests a response from Gemini.
+8. The reply is stored and returned to n8n.
+9. n8n applies its reply guards and sends the response through Evolution API.
+
+If human handoff is enabled for a contact, the backend returns a handoff marker and the workflow skips the automated send step.
+
+## 🧰 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Main backend language |
+| FastAPI | REST API and AI chat endpoint |
+| n8n | Workflow automation |
+| Evolution API | WhatsApp connectivity |
+| Google Gemini | AI response generation |
+| SQLite | Conversation memory and logs |
+| scikit-learn | TF-IDF document retrieval |
+| Streamlit | Monitoring and operator dashboard |
+| Pandas & Plotly | Dashboard data and charts |
+| Docker Compose | Multi-service deployment |
+| PostgreSQL | Evolution API persistence |
+| Redis | Evolution API cache |
+
+## 📁 Project Structure
 
 ```text
-backend/
-  main.py             FastAPI endpoints and OpenAI-compatible chat route
-  ai_engine.py        Gemini chat completion client and response policy
-  database.py         SQLite memory, contacts, metrics and logs
-  rag_engine.py       Document ingestion, chunking and retrieval
-  sentiment.py        Lightweight sentiment and urgency analysis
-  config.py           Environment-backed configuration
-dashboard/
-  app.py              Streamlit monitoring and handoff interface
-workflows/
-  personal_whatsapp_ai_agent.json  Existing n8n workflow, updated to call FastAPI
-knowledge_base/
-  azhar_profile.md   Existing personal profile knowledge
-  uploads/            Documents uploaded for retrieval
-tests/
-  test_sentiment.py
-Dockerfile.backend
-Dockerfile.dashboard
-docker-compose.yml
-.env.example
+whatsapp-ai-agent/
+│
+├── backend/
+│   ├── __init__.py
+│   ├── main.py                 # FastAPI routes and chat endpoint
+│   ├── config.py               # Environment configuration
+│   ├── database.py             # SQLite memory, contacts and logs
+│   ├── ai_engine.py            # Gemini API integration and system policy
+│   ├── rag_engine.py            # Document ingestion and retrieval
+│   └── sentiment.py             # Sentiment and urgency heuristics
+│
+├── dashboard/
+│   └── app.py                  # Streamlit operations dashboard
+│
+├── workflows/
+│   └── personal_whatsapp_ai_agent.json
+│
+├── knowledge_base/
+│   ├── azhar_profile.md
+│   └── uploads/                 # Uploaded documents (kept out of Git)
+│
+├── docs/
+│   └── assets/
+│       └── dashboard-preview.svg
+│
+├── tests/
+│   └── test_sentiment.py
+│
+├── Dockerfile.backend
+├── Dockerfile.dashboard
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## Quick start (Windows PowerShell)
+## 🚀 Quick Start
 
-### 1. Requirements
-- Docker Desktop with Docker Compose
-- Gemini API key from [Google AI Studio](https://aistudio.google.com/)
-- WhatsApp account for Evolution API pairing
+### 1. Prerequisites
 
-### 2. Configure secrets
+Install the following:
+
+- [Git](https://git-scm.com/downloads)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- A [Google AI Studio](https://aistudio.google.com/) API key
+- An account/device for WhatsApp Linked Devices pairing
+
+### 2. Clone the repository
+
+**Windows PowerShell:**
 
 ```powershell
 git clone https://github.com/azhar-data/whatsapp-ai-agent.git
 cd whatsapp-ai-agent
+```
+
+### 3. Configure environment variables
+
+Create your local environment file:
+
+```powershell
 Copy-Item .env.example .env
 notepad .env
 ```
 
-Set unique strong values for `EVOLUTION_API_KEY`, `POSTGRES_PASSWORD`, and `BACKEND_API_KEY`; add your Gemini key. Do not reuse the sample placeholders or commit `.env`.
+Update the following values in `.env`:
 
-### 3. Start the stack
+| Variable | Description |
+|---|---|
+| `GEMINI_API_KEY` | Your Google Gemini API key |
+| `GEMINI_MODEL` | Gemini model name |
+| `EVOLUTION_API_KEY` | Strong Evolution API authentication key |
+| `POSTGRES_PASSWORD` | Strong PostgreSQL password |
+| `BACKEND_API_KEY` | Separate shared secret for backend/dashboard API access |
+| `SERVER_URL` | Public/base Evolution API URL when deploying |
+
+Generate unique, strong secrets for the Evolution API key, database password, and backend API key. Never commit your real `.env` file.
+
+### 4. Build and launch services
 
 ```powershell
 docker compose up -d --build
+```
+
+Check container status:
+
+```powershell
 docker compose ps
 ```
 
-Services:
-| Service | Local URL |
-|---|---|
-| Evolution API | http://localhost:8080 |
-| n8n | http://localhost:5678 |
-| FastAPI / OpenAPI docs | http://localhost:8000/docs |
-| Health check | http://localhost:8000/health |
-| Streamlit dashboard | http://localhost:8501 |
+View logs:
 
-### 4. Connect WhatsApp and activate workflow
+```powershell
+docker compose logs -f backend
+```
 
-1. Open Evolution Manager at `http://localhost:8080/manager` (or create the instance through its API).
-2. Create the instance named `personal-bot` and scan the QR code with WhatsApp Linked Devices.
-3. Configure the Evolution webhook to call n8n's webhook path `/webhook/personal-whatsapp-ai-incoming` and subscribe to `MESSAGES_UPSERT`. Within the Compose network, use `http://n8n:5678/webhook/personal-whatsapp-ai-incoming`.
-4. Import `workflows/personal_whatsapp_ai_agent.json` into n8n and activate it.
-5. The workflow calls `http://backend:8000/v1/chat/completions`; Compose injects the shared `BACKEND_API_KEY` into n8n and FastAPI. The Evolution send node reads `EVOLUTION_API_KEY` from the n8n container environment. The backend calls Gemini using `GEMINI_API_KEY`.
+### 5. Open the applications
 
-### 5. Use the dashboard
+| Service | Local address | Purpose |
+|---|---|---|
+| 📊 Streamlit | [localhost:8501](http://localhost:8501) | Dashboard |
+| 🐍 FastAPI | [localhost:8000/docs](http://localhost:8000/docs) | API documentation |
+| ❤️ Health | [localhost:8000/health](http://localhost:8000/health) | Backend health |
+| ⚙️ n8n | [localhost:5678](http://localhost:5678) | Workflow editor |
+| 🔗 Evolution API | [localhost:8080](http://localhost:8080) | WhatsApp integration |
 
-Open http://localhost:8501 to view metrics, inspect recent backend events, pause AI replies for a contact (human handoff), and upload knowledge documents.
+### 6. Connect WhatsApp and n8n
 
-## API overview
+1. Open the Evolution API manager/API and create an instance named `personal-bot`.
+2. Pair the WhatsApp account by scanning the QR code through WhatsApp → Linked Devices.
+3. Configure the Evolution webhook to send `MESSAGES_UPSERT` events to:
 
-- `GET /health` — service health
-- `POST /v1/chat/completions` — OpenAI-compatible endpoint used by n8n
-- `GET /api/metrics` — message and sentiment metrics
-- `GET /api/contacts` — contacts and handoff state
-- `POST /api/contacts/{contact_id}/handoff` — enable/disable human handoff
-- `GET /api/logs?limit=30` — recent backend events
-- `POST /api/knowledge/upload` — ingest one PDF/DOCX/TXT/MD/CSV document
+   `http://n8n:5678/webhook/personal-whatsapp-ai-incoming`
 
-Protected dashboard/API routes accept the `X-API-Key` header when `BACKEND_API_KEY` is configured.
+   This is the internal Docker network URL. Configure the appropriate externally reachable webhook URL if your deployment requires it.
 
-## Local development
+4. Import `workflows/personal_whatsapp_ai_agent.json` into n8n.
+5. Confirm the workflow's backend URL is `http://backend:8000/v1/chat/completions`.
+6. Confirm `BACKEND_API_KEY` and `EVOLUTION_API_KEY` are available to the n8n container.
+7. Activate the workflow and test with a separate WhatsApp account.
+
+**Important:** Importing a workflow does not automatically configure the Evolution webhook or pair WhatsApp. Complete those integration steps before expecting messages to flow.
+
+## 🔌 API Reference
+
+The backend exposes the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Service health check |
+| `POST` | `/v1/chat/completions` | OpenAI-compatible chat endpoint for n8n |
+| `GET` | `/api/metrics` | Message and sentiment metrics |
+| `GET` | `/api/contacts` | Contact list and handoff states |
+| `POST` | `/api/contacts/{contact_id}/handoff` | Enable/disable human handoff |
+| `GET` | `/api/logs?limit=30` | Recent application events |
+| `POST` | `/api/knowledge/upload` | Upload and index a knowledge document |
+
+When `BACKEND_API_KEY` is configured, protected endpoints accept:
+
+```http
+X-API-Key: YOUR_BACKEND_API_KEY
+```
+
+Interactive API documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+## 🧪 Run Tests
+
+Create a Python virtual environment:
 
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
+```
+
+Run the included unit tests:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## 💻 Local Development (Without Docker)
+
+Install backend and dashboard dependencies:
+
+```powershell
+pip install -r backend/requirements.txt
 pip install -r dashboard/requirements.txt
+```
+
+Start FastAPI:
+
+```powershell
 $env:DATABASE_PATH = "data/whatsapp_ai.db"
 uvicorn backend.main:app --reload
 ```
 
-In another terminal:
+In a separate terminal, start Streamlit:
+
 ```powershell
 $env:BACKEND_URL = "http://localhost:8000"
 streamlit run dashboard/app.py
 ```
 
-Run the included tests:
+For AI responses, configure `GEMINI_API_KEY` in the environment before starting the backend.
+
+## 🔐 Security & Privacy Notes
+
+- Keep API keys and database passwords in local environment variables, not source files.
+- Do not commit `.env`, uploaded private documents, or runtime database files.
+- Restrict public access to FastAPI and Streamlit; use HTTPS, authentication, firewall rules, and rate limiting for internet-facing deployments.
+- Conversation content is stored in the local SQLite database volume. Set a retention and backup policy that fits your privacy needs.
+- Use a secondary WhatsApp account while testing automation.
+- Human handoff is an operator workflow; it does not itself send a notification to a human or guarantee that a manual response has been sent.
+- The included sentiment analysis is a keyword heuristic. It may misclassify Roman Urdu, sarcasm, mixed-language text, and context-dependent messages.
+- RAG currently uses TF-IDF lexical similarity. It is not a neural embedding model or a vector database.
+
+## 🛠️ Troubleshooting
+
+**Check running containers**
+
 ```powershell
-python -m unittest discover -s tests -v
+docker compose ps
 ```
 
-## Important operational notes
-
-- SQLite is suitable for a personal/small deployment. For multi-worker or higher-volume production, migrate conversation storage to PostgreSQL.
-- Sentiment detection is a transparent heuristic, not a clinical or reliable language-understanding classifier.
-- RAG retrieval is lexical TF-IDF, not a vector database or embedding model. Verify uploaded document contents and keep private files private.
-- Message history is stored locally in the backend data volume. Define retention and backup policies before real use.
-- Do not expose ports 8000/8501 directly to the public internet without TLS, authentication, firewalling, and rate limiting.
-- The workflow's response guards are retained. The backend also strips unsolicited Salam greetings when the incoming message did not contain one.
-- Human handoff suppresses the workflow send step for the selected contact. The operator must reply manually through WhatsApp.
-
-## Troubleshooting
+**Inspect backend logs**
 
 ```powershell
 docker compose logs -f backend
+```
+
+**Inspect n8n logs**
+
+```powershell
 docker compose logs -f n8n
+```
+
+**Restart the application services**
+
+```powershell
 docker compose restart backend dashboard n8n
 ```
 
-If AI replies fail, check `GEMINI_API_KEY`, provider quota, backend logs, and that the n8n workflow is active. If handoff does not apply, confirm the workflow was re-imported after the latest JSON update.
+If Gemini responses fail, verify the API key, model availability, quota, and backend logs. If the WhatsApp workflow does not run, check the Evolution webhook URL, event subscription, n8n activation state, and Docker service connectivity.
 
-## Author
+## 🗺️ Roadmap
 
-**Muhammad Azhar**  
-GitHub: https://github.com/azhar-data  
-LinkedIn: https://www.linkedin.com/in/muhammad-azhar-ai-engineer
+- [x] FastAPI backend foundation
+- [x] SQLite conversation memory
+- [x] Sentiment and urgency heuristics
+- [x] TF-IDF knowledge retrieval
+- [x] Streamlit analytics dashboard
+- [x] Per-contact human handoff
+- [x] Docker Compose integration
+- [ ] Automated end-to-end WhatsApp integration tests
+- [ ] PostgreSQL-backed conversation memory option
+- [ ] Semantic embeddings and vector database
+- [ ] Role-based dashboard authentication
+- [ ] Configurable conversation retention and backup tooling
 
-## License
+## 👨‍💻 Author
 
-MIT
+<div align="center">
+
+### Muhammad Azhar
+
+**AI / ML Enthusiast · Python Developer · Generative AI & Automation**
+
+[![GitHub](https://img.shields.io/badge/GitHub-azhar--data-181717?style=for-the-badge&logo=github)](https://github.com/azhar-data)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Muhammad%20Azhar-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/muhammad-azhar-ai-engineer)
+
+</div>
+
+## 📄 License
+
+This project is distributed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+**If this project interests you, consider giving the repository a ⭐**
+
+Made with ❤️ and Python by **Muhammad Azhar**
+
+</div>
