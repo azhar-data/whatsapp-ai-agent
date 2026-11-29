@@ -96,7 +96,7 @@ Services:
 2. Create the instance named `personal-bot` and scan the QR code with WhatsApp Linked Devices.
 3. Configure the Evolution webhook to call n8n's webhook path `/webhook/personal-whatsapp-ai-incoming` and subscribe to `MESSAGES_UPSERT`. Within the Compose network, use `http://n8n:5678/webhook/personal-whatsapp-ai-incoming`.
 4. Import `workflows/personal_whatsapp_ai_agent.json` into n8n and activate it.
-5. The workflow calls `http://backend:8000/v1/chat/completions`; Compose injects the shared `BACKEND_API_KEY` into n8n and FastAPI. The backend calls Gemini using `GEMINI_API_KEY`.
+5. The workflow calls `http://backend:8000/v1/chat/completions`; Compose injects the shared `BACKEND_API_KEY` into n8n and FastAPI. The Evolution send node reads `EVOLUTION_API_KEY` from the n8n container environment. The backend calls Gemini using `GEMINI_API_KEY`.
 
 ### 5. Use the dashboard
 
