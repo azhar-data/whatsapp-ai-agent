@@ -19,9 +19,9 @@
 
 <br/>
 
-<img src="assets/dashboard-preview.svg" alt="Illustrative preview of the Azhar AI WhatsApp Assistant Streamlit dashboard" width="100%"/>
+<img src="docs/assets/dashboard-preview.svg" alt="Azhar AI premium dark control center dashboard preview" width="100%"/>
 
-<sub>Dashboard preview is an illustrative UI mockup. Actual metrics and charts are populated from your running backend.</sub>
+<sub>Premium dashboard concept preview · The running application displays live values returned by your backend.</sub>
 
 </div>
 
@@ -113,24 +113,34 @@ The platform separates responsibilities into independent components:
 </tr>
 </table>
 
-## 📊 Dashboard Preview
+## 📊 Dashboard
 
-The Streamlit dashboard provides an operator-focused view of the assistant.
+The redesigned Streamlit interface is a compact operations console for monitoring and managing the assistant. It uses a dark navy visual system, a dedicated navigation sidebar, clean KPI cards, and focused pages for day-to-day operations.
 
-![Azhar AI WhatsApp Assistant dashboard preview](assets/dashboard-preview.svg)
+<div align="center">
 
-**Dashboard sections:**
+<img src="docs/assets/dashboard-preview.svg" alt="Premium Azhar AI WhatsApp Agent dashboard concept" width="100%"/>
 
-| Section | What it shows |
+<sub>Dashboard design preview · Values in this illustration are sample data; the running dashboard reads metrics from your backend.</sub>
+
+</div>
+
+### Dashboard workspace
+
+| Page | Purpose |
 |---|---|
-| Overview cards | Total messages, incoming messages, AI replies, contacts, handoffs |
-| Message activity | Daily message volume |
-| Sentiment | Positive, neutral, and negative incoming-message classifications |
-| Contact controls | Per-contact AI pause/resume |
-| Knowledge base | Upload and index supported documents |
-| Recent events | Backend logs and processing events |
+| **Overview** | Message totals, incoming/outgoing counts, contacts, handoffs, daily activity, sentiment and automation snapshot |
+| **Contacts & Handoff** | Search contacts, inspect AI/Human mode and pause or resume AI replies for an individual contact |
+| **Knowledge Base** | Upload PDF, DOCX, TXT, Markdown and CSV files for indexing |
+| **Activity Logs** | Review recent backend events, filter by severity and search event details |
 
-> The image above is a designed preview, not a screenshot of a live deployment. The actual dashboard uses real data returned by the backend.
+### Open the dashboard
+
+After starting the Docker services, visit **[http://localhost:8501](http://localhost:8501)**.
+
+The dashboard talks to the FastAPI service over the internal Docker network. It does not replace the n8n workflow editor; n8n remains available at **[http://localhost:5678](http://localhost:5678)**.
+
+> **Important:** The SVG above is a design illustration, not a live screenshot. Its figures and chart values are illustrative. The actual dashboard populates its cards and charts from the backend API.
 
 ## 🏗️ System Architecture
 
@@ -204,7 +214,8 @@ whatsapp-ai-agent/
 │   └── sentiment.py             # Sentiment and urgency heuristics
 │
 ├── dashboard/
-│   └── app.py                  # Streamlit operations dashboard
+│   ├── app.py                  # Premium Streamlit control center
+│   └── requirements.txt        # Dashboard dependencies
 │
 ├── workflows/
 │   └── personal_whatsapp_ai_agent.json
