@@ -19,3 +19,16 @@ Thumbs.db
 *.log
 scratch/
 tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime data and uploaded private documents
+data/
+knowledge_base/uploads/*
+!knowledge_base/uploads/.gitkeep
