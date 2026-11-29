@@ -4,7 +4,7 @@ import time
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException, UploadFile, File
 from pydantic import BaseModel, Field
-from .config import BACKEND_API_KEY, MAX_MESSAGE_LENGTH, KNOWLEDGE_BASE_DIR
+from .config import BACKEND_API_KEY, MAX_MESSAGE_LENGTH, KNOWLEDGE_BASE_DIR, BASE_DIR
 from .database import (
     init_db, save_message, recent_messages, list_contacts, set_handoff,
     handoff_enabled, metrics, log_event, recent_logs,
@@ -18,6 +18,10 @@ from .ai_engine import generate_reply
 async def lifespan(app: FastAPI):
     init_db()
     KNOWLEDGE_BASE_DIR.mkdir(parents=True, exist_ok=True)
+    # Index the repository profile on startup so the existing personal KB is searchable.
+    profile_path = BASE_DIR / "knowledge_base" / "azhar_profile.md"
+    if profile_path.exists():
+        ingest_file(profile_path)
     yield
 
 
@@ -81,7 +85,8 @@ async def chat_completions(payload: ChatRequest, x_api_key: str | None = Header(
     history = recent_messages(contact)
     context = retrieve(incoming)
     try:
-        reply = await generate_reply(incoming, sender, history, context, analysis)
+        workflow_prompt = next((str(m.get("content", "")) for m in payload.messages if m.get("role") == "system"), "")
+        reply = await generate_reply(incoming, sender, history, context, analysis, workflow_prompt)
         # Programmatic greeting guard: do not let the model prepend a reply to a greeting the user did not send.
         has_greeting = bool(re.search(r"\b(salam|assalam|aoa|slm)\b", incoming, re.I))
         if not has_greeting:
