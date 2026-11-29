@@ -1,49 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
-<title id="title">Azhar AI WhatsApp Assistant dashboard preview</title>
-<desc id="desc">Illustrative dark navy Streamlit dashboard with message metrics, activity chart, sentiment chart, contact handoff controls and recent events.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">Azhar AI premium WhatsApp control center dashboard</title>
+<desc id="desc">A dark navy AI SaaS dashboard concept with a navigation sidebar, system status, five analytics cards, conversation activity chart, sentiment distribution and automation snapshot.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101b33"/><stop offset="1" stop-color="#080f20"/></linearGradient>
-  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
-  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity=".35"/></filter>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1425"/><stop offset="1" stop-color="#080d18"/></linearGradient>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7888ff"/><stop offset="1" stop-color="#9b72f2"/></linearGradient>
+  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8cff" stop-opacity=".30"/><stop offset="1" stop-color="#7c8cff" stop-opacity="0"/></linearGradient>
   <style>
-    .ui{font-family:Inter,Segoe UI,Arial,sans-serif}.muted{fill:#8da2c4}.white{fill:#edf5ff}.card{fill:#14223c;stroke:#263a5c;stroke-width:1}.small{font-size:12px}.label{font-size:13px;fill:#9bb0d0}.value{font-size:28px;font-weight:700;fill:#f4f8ff}.heading{font-size:17px;font-weight:650;fill:#edf5ff}
+    .ui{font-family:Inter,Segoe UI,Arial,sans-serif}.white{fill:#f2f5fc}.muted{fill:#8996b0}.tiny{font-size:11px}.label{font-size:12px;fill:#98a5be;font-weight:600;letter-spacing:.5px}.heading{font-size:17px;fill:#f1f4fc;font-weight:700}.value{font-size:29px;fill:#f4f6fc;font-weight:700}.card{fill:#141e31;stroke:#29364e;stroke-width:1}.sub{font-size:12px;fill:#7f8ca6}
   </style>
 </defs>
-<rect width="1200" height="720" rx="24" fill="url(#bg)"/>
-<rect x="18" y="18" width="1164" height="684" rx="18" fill="#0b1428" stroke="#253858"/>
-<rect x="18" y="18" width="1164" height="58" rx="18" fill="#111f38"/>
-<circle cx="48" cy="47" r="7" fill="#fb7185"/><circle cx="72" cy="47" r="7" fill="#fbbf24"/><circle cx="96" cy="47" r="7" fill="#34d399"/>
-<text x="132" y="53" class="ui white" font-size="16" font-weight="650">AZHAR AI  /  WHATSAPP CONTROL CENTER</text>
-<rect x="968" y="34" width="180" height="27" rx="13" fill="#123d3a" stroke="#1c766e"/>
-<circle cx="987" cy="47" r="5" fill="#34d399"/><text x="1000" y="51" class="ui" font-size="11" fill="#a7f3d0">BACKEND CONNECTED</text>
-<rect x="38" y="96" width="1124" height="72" rx="12" fill="#101d34" stroke="#263a5c"/>
-<text x="62" y="126" class="ui white" font-size="23" font-weight="700">WhatsApp Assistant</text>
-<text x="62" y="149" class="ui muted" font-size="12">Live monitoring · Conversation intelligence · Human-in-the-loop automation</text>
-<rect x="967" y="116" width="165" height="30" rx="8" fill="#173d54" stroke="#28617b"/>
-<text x="1049" y="136" class="ui" font-size="12" fill="#b9e7ff" text-anchor="middle">●  SYSTEM ONLINE</text>
-<!-- metric cards -->
-<g filter="url(#shadow)">
-<rect class="card" x="38" y="188" width="211" height="100" rx="12"/><rect class="card" x="263" y="188" width="211" height="100" rx="12"/><rect class="card" x="488" y="188" width="211" height="100" rx="12"/><rect class="card" x="713" y="188" width="211" height="100" rx="12"/><rect class="card" x="938" y="188" width="224" height="100" rx="12"/>
+<rect width="1440" height="900" rx="24" fill="url(#bg)"/>
+<rect x="14" y="14" width="1412" height="872" rx="20" fill="#0a101d" stroke="#263149"/>
+<!-- sidebar -->
+<rect x="15" y="15" width="235" height="870" rx="19" fill="#101827"/>
+<path d="M250 15V885" stroke="#263149"/>
+<rect x="38" y="40" width="43" height="43" rx="14" fill="url(#brand)"/>
+<text x="59.5" y="68" text-anchor="middle" class="ui" font-size="23" fill="#fff">✦</text>
+<text x="94" y="59" class="ui white" font-size="17" font-weight="700">AZHAR AI</text><text x="94" y="76" class="ui muted" font-size="9" letter-spacing="1.5">WHATSAPP INTELLIGENCE</text>
+<text x="38" y="131" class="ui tiny muted" font-weight="700" letter-spacing="1.7">WORKSPACE</text>
+<rect x="29" y="148" width="207" height="43" rx="10" fill="#222d49" stroke="#35456d"/>
+<rect x="29" y="148" width="3" height="43" rx="2" fill="#8997ff"/>
+<text x="51" y="175" class="ui white" font-size="13" font-weight="700">◫  Overview</text>
+<text x="51" y="224" class="ui muted" font-size="13">◉  Contacts &amp; Handoff</text>
+<text x="51" y="269" class="ui muted" font-size="13">▤  Knowledge Base</text>
+<text x="51" y="314" class="ui muted" font-size="13">≋  Activity Logs</text>
+<path d="M29 349H236" stroke="#28334a"/>
+<text x="38" y="380" class="ui tiny muted" font-weight="700" letter-spacing="1.7">SYSTEM</text>
+<circle cx="45" cy="412" r="4" fill="#34d399"/><text x="59" y="416" class="ui" font-size="12" fill="#a6b3ca">Backend connected</text>
+<text x="38" y="840" class="ui muted" font-size="10">AZHAR AI CONTROL CENTER</text><text x="38" y="858" class="ui" font-size="10" fill="#64728c">Personal automation workspace</text>
+<!-- main header -->
+<text x="282" y="57" class="ui tiny muted" font-weight="700" letter-spacing="1.7">WHATSAPP AI AGENT / CONTROL CENTER</text>
+<text x="282" y="101" class="ui white" font-size="31" font-weight="700">Overview</text>
+<text x="282" y="128" class="ui muted" font-size="13">A clear picture of conversations, automation activity and assistant performance.</text>
+<rect x="1193" y="48" width="190" height="36" rx="18" fill="#102c29" stroke="#245b4c"/>
+<circle cx="1212" cy="66" r="4.5" fill="#34d399"/><text x="1225" y="70" class="ui" font-size="11" fill="#8ce6c2" font-weight="700">ALL SYSTEMS NORMAL</text>
+<!-- KPI cards -->
+<g>
+<rect x="282" y="157" width="207" height="120" rx="15" class="card"/><rect x="504" y="157" width="207" height="120" rx="15" class="card"/><rect x="726" y="157" width="207" height="120" rx="15" class="card"/><rect x="948" y="157" width="207" height="120" rx="15" class="card"/><rect x="1170" y="157" width="213" height="120" rx="15" class="card"/>
+<g class="ui"><text x="301" y="187" class="label">TOTAL MESSAGES</text><text x="301" y="230" class="value">1,284</text><text x="301" y="255" class="sub">All processed messages</text>
+<text x="523" y="187" class="label">INCOMING</text><text x="523" y="230" class="value">672</text><text x="523" y="255" class="sub">Messages from contacts</text>
+<text x="745" y="187" class="label">AI REPLIES</text><text x="745" y="230" class="value">612</text><text x="745" y="255" class="sub">Assistant responses</text>
+<text x="967" y="187" class="label">CONTACTS</text><text x="967" y="230" class="value">86</text><text x="967" y="255" class="sub">Unique conversations</text>
+<text x="1189" y="187" class="label">HUMAN HANDOFFS</text><text x="1189" y="230" class="value">3</text><text x="1189" y="255" class="sub">AI paused for review</text></g>
 </g>
-<g class="ui"><text x="58" y="216" class="label">TOTAL MESSAGES</text><text x="58" y="256" class="value">1,284</text><text x="58" y="275" font-size="11" fill="#5eead4">↗ Conversation volume</text>
-<text x="283" y="216" class="label">INCOMING</text><text x="283" y="256" class="value">672</text><text x="283" y="275" font-size="11" fill="#8da2c4">Messages received</text>
-<text x="508" y="216" class="label">AI REPLIES</text><text x="508" y="256" class="value">612</text><text x="508" y="275" font-size="11" fill="#8da2c4">Responses generated</text>
-<text x="733" y="216" class="label">CONTACTS</text><text x="733" y="256" class="value">86</text><text x="733" y="275" font-size="11" fill="#8da2c4">Unique conversations</text>
-<text x="958" y="216" class="label">HUMAN HANDOFFS</text><text x="958" y="256" class="value">3</text><text x="958" y="275" font-size="11" fill="#fbbf24">Awaiting manual response</text></g>
-<!-- charts -->
-<rect class="card" x="38" y="308" width="690" height="220" rx="12"/>
-<text x="62" y="340" class="ui heading">Message activity</text><text x="62" y="360" class="ui muted small">Messages processed over the last 7 days</text>
-<g stroke="#2a3d5d" stroke-width="1"><path d="M80 390H696 M80 430H696 M80 470H696"/></g>
-<g fill="#60a5fa" opacity=".88"><rect x="110" y="438" width="42" height="54" rx="5"/><rect x="190" y="415" width="42" height="77" rx="5"/><rect x="270" y="427" width="42" height="65" rx="5"/><rect x="350" y="395" width="42" height="97" rx="5"/><rect x="430" y="408" width="42" height="84" rx="5"/><rect x="510" y="378" width="42" height="114" rx="5"/><rect x="590" y="389" width="42" height="103" rx="5"/></g>
-<g class="ui muted" font-size="11" text-anchor="middle"><text x="131" y="512">Mon</text><text x="211" y="512">Tue</text><text x="291" y="512">Wed</text><text x="371" y="512">Thu</text><text x="451" y="512">Fri</text><text x="531" y="512">Sat</text><text x="611" y="512">Sun</text></g>
-<rect class="card" x="746" y="308" width="416" height="220" rx="12"/>
-<text x="770" y="340" class="ui heading">Incoming sentiment</text><text x="770" y="360" class="ui muted small">Heuristic message classification</text>
-<circle cx="866" cy="438" r="58" fill="none" stroke="#263a5c" stroke-width="18"/><circle cx="866" cy="438" r="58" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="185 364" transform="rotate(-90 866 438)"/><circle cx="866" cy="438" r="58" fill="none" stroke="#60a5fa" stroke-width="18" stroke-dasharray="112 364" stroke-dashoffset="-185" transform="rotate(-90 866 438)"/><circle cx="866" cy="438" r="58" fill="none" stroke="#fbbf24" stroke-width="18" stroke-dasharray="67 364" stroke-dashoffset="-297" transform="rotate(-90 866 438)"/>
-<text x="866" y="435" class="ui white" font-size="22" font-weight="700" text-anchor="middle">672</text><text x="866" y="453" class="ui muted" font-size="10" text-anchor="middle">ANALYZED</text>
-<g class="ui small"><circle cx="966" cy="405" r="5" fill="#34d399"/><text x="980" y="409" class="white">Positive</text><text x="1128" y="409" class="muted" text-anchor="end">51%</text><circle cx="966" cy="438" r="5" fill="#60a5fa"/><text x="980" y="442" class="white">Neutral</text><text x="1128" y="442" class="muted" text-anchor="end">31%</text><circle cx="966" cy="471" r="5" fill="#fbbf24"/><text x="980" y="475" class="white">Negative</text><text x="1128" y="475" class="muted" text-anchor="end">18%</text></g>
-<!-- contacts and logs -->
-<rect class="card" x="38" y="548" width="550" height="132" rx="12"/><text x="62" y="578" class="ui heading">Contact controls</text>
-<g class="ui"><text x="62" y="609" class="white" font-size="13">Contact A</text><text x="62" y="628" class="muted small">12 messages · last active just now</text><rect x="408" y="594" width="142" height="26" rx="13" fill="#123d34"/><text x="479" y="611" font-size="11" fill="#a7f3d0" text-anchor="middle">● AI MODE ACTIVE</text><path d="M62 644H558" stroke="#263a5c"/><text x="62" y="665" class="muted small">Pause AI or enable manual handoff per contact.</text></g>
-<rect class="card" x="606" y="548" width="556" height="132" rx="12"/><text x="630" y="578" class="ui heading">Recent system events</text>
-<g class="ui small"><circle cx="637" cy="607" r="4" fill="#34d399"/><text x="650" y="611" class="white">Reply generated successfully</text><text x="1135" y="611" class="muted" text-anchor="end">12:42:08</text><circle cx="637" cy="635" r="4" fill="#60a5fa"/><text x="650" y="639" class="white">Knowledge document indexed</text><text x="1135" y="639" class="muted" text-anchor="end">12:39:21</text><circle cx="637" cy="663" r="4" fill="#fbbf24"/><text x="650" y="667" class="white">Human handoff enabled</text><text x="1135" y="667" class="muted" text-anchor="end">12:34:02</text></g>
+<!-- activity chart -->
+<rect x="282" y="300" width="700" height="335" rx="16" class="card"/>
+<text x="307" y="337" class="ui heading">Conversation activity</text><text x="307" y="359" class="ui sub">Daily message volume · latest available 14 days</text>
+<g stroke="#2a354b" stroke-width="1"><path d="M329 405H948 M329 462H948 M329 519H948 M329 576H948"/></g>
+<g class="ui tiny muted"><text x="307" y="409">120</text><text x="307" y="466">80</text><text x="307" y="523">40</text><text x="307" y="580">0</text></g>
+<path d="M345 540 C385 510 410 520 447 488 S510 505 548 463 S620 475 658 430 S727 448 765 405 S836 435 875 390 S920 403 944 377 L944 576 L345 576Z" fill="url(#area)"/>
+<path d="M345 540 C385 510 410 520 447 488 S510 505 548 463 S620 475 658 430 S727 448 765 405 S836 435 875 390 S920 403 944 377" fill="none" stroke="#8996ff" stroke-width="3" stroke-linecap="round"/>
+<g fill="#aab3ff" stroke="#141e31" stroke-width="3"><circle cx="345" cy="540" r="5"/><circle cx="447" cy="488" r="5"/><circle cx="548" cy="463" r="5"/><circle cx="658" cy="430" r="5"/><circle cx="765" cy="405" r="5"/><circle cx="875" cy="390" r="5"/><circle cx="944" cy="377" r="5"/></g>
+<g class="ui tiny muted" text-anchor="middle"><text x="345" y="607">Nov 23</text><text x="447" y="607">Nov 24</text><text x="548" y="607">Nov 25</text><text x="658" y="607">Nov 26</text><text x="765" y="607">Nov 27</text><text x="875" y="607">Nov 28</text><text x="944" y="607">Nov 29</text></g>
+<!-- sentiment -->
+<rect x="1000" y="300" width="383" height="335" rx="16" class="card"/>
+<text x="1025" y="337" class="ui heading">Incoming sentiment</text><text x="1025" y="359" class="ui sub">Tone detected in incoming messages</text>
+<circle cx="1168" cy="481" r="78" fill="none" stroke="#28354d" stroke-width="19"/>
+<circle cx="1168" cy="481" r="78" fill="none" stroke="#34d399" stroke-width="19" stroke-dasharray="250 490" transform="rotate(-90 1168 481)"/>
+<circle cx="1168" cy="481" r="78" fill="none" stroke="#8996ff" stroke-width="19" stroke-dasharray="152 490" stroke-dashoffset="-250" transform="rotate(-90 1168 481)"/>
+<circle cx="1168" cy="481" r="78" fill="none" stroke="#fbbf24" stroke-width="19" stroke-dasharray="88 490" stroke-dashoffset="-402" transform="rotate(-90 1168 481)"/>
+<text x="1168" y="477" text-anchor="middle" class="ui white" font-size="24" font-weight="700">672</text><text x="1168" y="497" text-anchor="middle" class="ui muted" font-size="10">MESSAGES</text>
+<g class="ui" font-size="11"><circle cx="1029" cy="594" r="5" fill="#34d399"/><text x="1042" y="598" fill="#cbd5e1">Positive</text><circle cx="1138" cy="594" r="5" fill="#8996ff"/><text x="1151" y="598" fill="#cbd5e1">Neutral</text><circle cx="1242" cy="594" r="5" fill="#fbbf24"/><text x="1255" y="598" fill="#cbd5e1">Negative</text></g>
+<!-- snapshot -->
+<rect x="282" y="657" width="1101" height="190" rx="16" class="card"/>
+<text x="307" y="694" class="ui heading">Automation snapshot</text><text x="307" y="716" class="ui sub">A quick operational summary of your assistant</text>
+<path d="M640 741V820 M1004 741V820" stroke="#2a354b"/>
+<text x="307" y="760" class="ui label">AI RESPONSE SHARE</text><text x="307" y="805" class="ui white" font-size="31" font-weight="700">48%</text><text x="402" y="803" class="ui sub">Outgoing / all messages</text>
+<text x="671" y="760" class="ui label">ACTIVE HUMAN REVIEWS</text><text x="671" y="805" class="ui white" font-size="31" font-weight="700">3</text><text x="732" y="803" class="ui sub">Contacts currently paused</text>
+<text x="1034" y="760" class="ui label">AVG. MESSAGES / CONTACT</text><text x="1034" y="805" class="ui white" font-size="31" font-weight="700">14.9</text><text x="1112" y="803" class="ui sub">Across recorded contacts</text>
+<text x="282" y="872" class="ui" font-size="10" fill="#65718a">AZHAR AI · WHATSAPP INTELLIGENCE  /  CONCEPTUAL UI PREVIEW — LIVE VALUES COME FROM YOUR BACKEND</text>
 </svg>
