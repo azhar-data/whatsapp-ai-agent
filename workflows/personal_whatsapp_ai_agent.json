@@ -89,7 +89,7 @@
             },
             {
               "name": "apikey",
-              "value": "YOUR_EVOLUTION_API_KEY"
+              "value": "={{ $env.EVOLUTION_API_KEY }}"
             }
           ]
         },
