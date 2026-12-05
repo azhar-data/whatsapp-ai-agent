@@ -1,3 +1,13 @@
+---
+title: Personal WhatsApp AI Agent
+emoji: 🤖
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🤖 Personal WhatsApp AI Agent
 
 An intelligent, low-latency **Personal WhatsApp AI Agent** powered by **Evolution API v2**, **n8n**, and **Google Gemini** (via OpenAI-compatible API). 
@@ -44,10 +54,15 @@ flowchart LR
 
 ```text
 whatsapp-ai-agent/
-├── docker-compose.yml              # Evolution API + PostgreSQL + Redis + n8n
+├── Dockerfile                      # Single-container setup for Hugging Face Spaces (Port 7860)
+├── docker-compose.yml              # Local multi-container setup (Evolution API + PostgreSQL + Redis + n8n)
+├── .dockerignore                   # Excludes local volumes and secrets from Docker build
 ├── .env.example                    # Environment variables template
 ├── .gitignore                      # Git ignore rules
-├── README.md                       # Documentation
+├── README.md                       # Documentation & Hugging Face Space metadata
+├── hf_agent/
+│   ├── agent.js                    # Lightweight Node.js AI Agent + Emergency Alert server
+│   └── start.sh                    # Hugging Face container startup script
 ├── knowledge_base/
 │   └── azhar_profile.md            # Persona & knowledge base guidelines
 └── workflows/
@@ -108,6 +123,37 @@ Set the Evolution instance webhook destination:
      `Bearer <YOUR_ACTUAL_KEY>`
 5. In **Send Reply via Baileys Bridge**, ensure the `apikey` header matches your Evolution API key.
 6. Toggle the workflow to **Active / Published**.
+
+---
+
+## ☁️ Deploy on Hugging Face Spaces (Free, No Credit Card)
+
+This repository includes a `Dockerfile` and built-in Node.js AI agent (`hf_agent/`) tailored for **Hugging Face Spaces (Docker SDK, port 7860)**.
+
+### Step 1: Create a Free PostgreSQL Database
+1. Sign up on [Neon.tech](https://neon.tech/) or [Supabase](https://supabase.com/) (no credit card required).
+2. Create a PostgreSQL project and copy the connection string (`postgresql://...`).
+
+### Step 2: Create a Hugging Face Space
+1. Go to [huggingface.co/new-space](https://huggingface.co/new-space).
+2. Choose **Docker** as the Space SDK (**Blank** template) and **CPU Basic (Free - 16 GB RAM)**.
+3. Push this repository to your Hugging Face Space:
+   ```bash
+   git remote add hf https://huggingface.co/spaces/<YOUR_HF_USERNAME>/<SPACE_NAME>
+   git push hf main
+   ```
+
+### Step 3: Add Hugging Face Space Secrets
+In your Space go to **Settings → Variables and secrets** and add these **Secrets**:
+- `DATABASE_CONNECTION_URI` — Your Neon/Supabase PostgreSQL connection URL
+- `GEMINI_API_KEY` — Your Google AI Studio Gemini API key
+- `EVOLUTION_API_KEY` — Password for Evolution Manager (e.g. `my_secret_key_123`)
+- `ALERT_WHATSAPP_NUMBER` — WhatsApp number for urgent/emergency alerts (e.g. `923366958012`)
+
+### Step 4: Connect WhatsApp & Keep Awake
+1. Restart the Space and open `https://<YOUR_SPACE>.hf.space/manager` (log in with `EVOLUTION_API_KEY`).
+2. Create an instance named `personal-bot` and scan the QR code from WhatsApp **Linked Devices**.
+3. *(Optional)* Add a free monitor on [UptimeRobot](https://uptimerobot.com/) pinging your Space URL every 12 hours so the Space stays awake past the 48-hour idle timer.
 
 ---
 

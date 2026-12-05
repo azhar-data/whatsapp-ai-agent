@@ -1,0 +1,11 @@
+.git
+.env
+*.local
+credentials.json
+n8n_data/
+evolution_instances/
+evolution_postgres_data/
+evolution_redis_data/
+*.log
+scratch/
+tmp/
