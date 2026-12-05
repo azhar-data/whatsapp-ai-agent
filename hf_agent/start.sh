@@ -35,10 +35,12 @@ fi
 # Configure Evolution API environment defaults for Hugging Face Spaces (single container, port 7860)
 export DOCKER_ENV="true"
 export SERVER_TYPE="${SERVER_TYPE:-http}"
-export SERVER_PORT="${SERVER_PORT:-7860}"
+export SERVER_PORT="${SERVER_PORT:-${PORT:-7860}}"
 
 if [ -z "$SERVER_URL" ]; then
-  if [ -n "$SPACE_HOST" ]; then
+  if [ -n "$RENDER_EXTERNAL_URL" ]; then
+    export SERVER_URL="$RENDER_EXTERNAL_URL"
+  elif [ -n "$SPACE_HOST" ]; then
     export SERVER_URL="https://${SPACE_HOST}"
   else
     export SERVER_URL="http://localhost:${SERVER_PORT}"

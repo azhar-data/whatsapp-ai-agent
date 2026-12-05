@@ -1,7 +1,7 @@
 const http = require('http');
 
 const PORT = Number(process.env.AGENT_PORT || 3001);
-const EVOLUTION_PORT = Number(process.env.SERVER_PORT || 7860);
+const EVOLUTION_PORT = Number(process.env.SERVER_PORT || process.env.PORT || 7860);
 const EVOLUTION_API_KEY = process.env.AUTHENTICATION_API_KEY || process.env.EVOLUTION_API_KEY || 'my_secret_key_123';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
